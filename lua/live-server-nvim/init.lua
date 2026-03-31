@@ -19,7 +19,7 @@ end
 
 -- Find the root project directory by traversing up the directory tree
 local function findRootProject()
-    local dir = vim.fn.expand("%:p:h")
+    local dir = vim.fn.expand("%:p:h"):gsub("oil://", "")
     while dir ~= '/' or vim.fn.isdirectory(dir .. "/.git") ~= 0 do
         if vim.fn.filereadable(dir .. "/index.html") ~= 0 then
             return dir
